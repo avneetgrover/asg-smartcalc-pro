@@ -20,7 +20,7 @@ const num = (label, id, value, { pre = '', post = '', attrs = '', wide = false, 
 
 const select = (label, id, options, { wide = false, value = '' } = {}) =>
     field(label, `
-        <div class="control"><select id="${id}">${options.map(([v, t]) =>
+        <div class="control"><select id="${id}"${options.some(([, t]) => t.length > 16) ? ' class="long"' : ''}>${options.map(([v, t]) =>
             `<option value="${v}"${v === value ? ' selected' : ''}>${t}</option>`).join('')}</select></div>`, { wide, forId: id });
 
 const date = (label, id, value) =>
