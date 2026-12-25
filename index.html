@@ -1,552 +1,94 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ASG SmartCalc Pro v1.2.2 - Ultimate Utility Suite</title>
-    
-    <!-- Dark Mode & Local File Script Initializer -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ASG SmartCalc Pro</title>
+    <meta name="description" content="Sixteen everyday, finance and health calculators in one place.">
+    <!-- Apply the saved theme before the page is drawn -->
     <script>
-        window.setTheme = function(mode) {
-            localStorage.setItem('asg_theme', mode);
-            if (mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-            }
-            ['system', 'light', 'dark'].forEach(m => {
-                const bD = document.getElementById('theme-btn-' + m + '-desktop');
-                const bM = document.getElementById('theme-btn-' + m + '-mobile');
-                const active = 'bg-purple-600 text-white shadow-md font-bold';
-                const inactive = 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium';
-                if (bD) bD.className = 'px-3 py-1.5 rounded-xl text-xs transition-all ' + (m === mode ? active : inactive);
-                if (bM) bM.className = 'px-2.5 py-1 rounded-lg text-xs transition-all ' + (m === mode ? active : inactive);
-            });
-        };
-        const initialTheme = localStorage.getItem('asg_theme') || 'system';
-        if (initialTheme === 'dark' || (initialTheme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
+        (function () {
+            var t = 'system';
+            try { t = localStorage.getItem('asg_theme') || 'system'; } catch (e) { /* storage blocked */ }
+            document.documentElement.dataset.mode = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+            try { if (localStorage.getItem('asg_sidebar_collapsed') === 'true') document.documentElement.dataset.side = 'icons'; } catch (e) { /* storage blocked */ }
+        })();
     </script>
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237c3aed' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='16' height='20' x='4' y='2' rx='2'/><line x1='8' x2='16' y1='6' y2='6'/><line x1='16' x2='16' y1='14' y2='18'/><path d='M16 10h.01'/><path d='M12 10h.01'/><path d='M8 10h.01'/><path d='M12 14h.01'/><path d='M8 14h.01'/><path d='M12 18h.01'/><path d='M8 18h.01'/></svg>">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class'
-        }
-    </script>
-
-    <!-- Google Fonts Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-        .font-mono { font-family: 'JetBrains Mono', monospace; }
-        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.4); border-radius: 4px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(147, 51, 234, 0.7); }
-    </style>
-    
-    <!-- Lucide Icons & Export Helpers -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%236a24d6'/><path d='M9 12.5h14M9 19.5h14' stroke='%23f6f2fc' stroke-width='3' stroke-linecap='round'/></svg>">
+    <link rel="stylesheet" href="./assets/css/app.css?v=20261225">
 </head>
-<body class="h-full text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-950 antialiased p-2 sm:p-4 md:p-6 overflow-hidden flex flex-col">
+<body>
+    <!-- Icons: Lucide (ISC licence) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></symbol>
+<symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4" /> <path d="M4 7h16" /> <path d="m16 21 4-4-4-4" /> <path d="M20 17H4" /></symbol>
+<symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2" /> <circle cx="12" cy="12" r="2" /> <path d="M6 12h.01M18 12h.01" /></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol>
+<symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M12 17V7" /> <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol>
+<symbol id="i-chart-line" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="m19 9-5 5-4-4-3 3" /></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></symbol>
+<symbol id="i-chart-pie" viewBox="0 0 24 24"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z" /> <path d="M21.21 15.89A10 10 0 1 1 8 2.83" /></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></symbol>
+<symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7" /></symbol>
+<symbol id="i-percent" viewBox="0 0 24 24"><line x1="19" x2="5" y1="5" y2="19" /> <circle cx="6.5" cy="6.5" r="2.5" /> <circle cx="17.5" cy="17.5" r="2.5" /></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /> <circle cx="7" cy="17" r="2" /> <path d="M9 17h6" /> <circle cx="17" cy="17" r="2" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+<symbol id="i-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M9 3v18" /></symbol>
+<symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></symbol>
+<symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></symbol>
+    </svg>
 
-    <!-- MAIN GLASS APP WRAPPER -->
-    <div class="w-full h-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-800 flex flex-col md:flex-row overflow-hidden relative">
-        
-        <!-- MOBILE HEADER NAV -->
-        <div class="md:hidden flex items-center justify-between p-4 bg-slate-50/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 shrink-0 z-20">
-            <div class="flex items-center gap-2.5">
-                <div class="p-2 bg-gradient-to-tr from-purple-600 to-indigo-600 text-white rounded-xl shadow-md">
-                    <i data-lucide="calculator" class="w-5 h-5"></i>
-                </div>
-                <div>
-                    <span class="font-extrabold text-sm tracking-wide text-slate-900 dark:text-white block">ASG SmartCalc</span>
-                    <span class="text-[10px] text-purple-600 dark:text-purple-400 font-semibold tracking-tight block -mt-1">v1.2.2 Pro Suite</span>
-                </div>
-            </div>
-            
-            <div class="flex items-center gap-2">
-                <select id="mobileTabSelect" class="bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-semibold outline-none focus:ring-2 focus:ring-purple-500">
-                </select>
-                <div class="flex items-center bg-slate-200/70 dark:bg-slate-800 p-1 rounded-xl">
-                    <button type="button" id="theme-btn-system-mobile" onclick="window.setTheme('system')" class="px-2 py-1 rounded-lg text-xs" title="System">💻</button>
-                    <button type="button" id="theme-btn-light-mobile" onclick="window.setTheme('light')" class="px-2 py-1 rounded-lg text-xs" title="Light">☀️</button>
-                    <button type="button" id="theme-btn-dark-mobile" onclick="window.setTheme('dark')" class="px-2 py-1 rounded-lg text-xs" title="Dark">🌙</button>
-                </div>
-            </div>
+    <header class="bar"><div class="container">
+        <button type="button" class="icon-btn" id="menuBtn" popovertarget="menu" aria-expanded="false" aria-label="Calculators"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+        <button type="button" class="brand" data-tab="dashboard" aria-label="ASG SmartCalc Pro, home">ASG SmartCalc Pro</button>
+        <div class="theme" role="group" aria-label="Theme">
+            <button type="button" data-theme-option="system" aria-label="Match device" title="Match device"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></button>
+            <button type="button" data-theme-option="light" aria-label="Light" title="Light"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+            <button type="button" data-theme-option="dark" aria-label="Dark" title="Dark"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
         </div>
+    </div></header>
 
-        <!-- DESKTOP SIDEBAR NAV -->
-        <aside id="desktopSidebar" class="hidden md:flex flex-col w-72 bg-slate-50/60 dark:bg-slate-900/50 border-r border-slate-200/80 dark:border-slate-800 shrink-0 justify-between transition-all duration-300 relative">
-            <div class="flex flex-col h-full overflow-hidden">
-                <!-- Brand Header & Collapse Toggle -->
-                <div class="p-5 flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800/80 shrink-0">
-                    <div class="flex items-center gap-3 sidebar-text-content">
-                        <div class="p-2.5 bg-gradient-to-tr from-purple-600 to-indigo-600 text-white rounded-2xl shadow-xl shadow-purple-500/20 shrink-0">
-                            <i data-lucide="calculator" class="w-5 h-5"></i>
-                        </div>
-                        <div class="sidebar-text-content">
-                            <h1 class="font-black tracking-tight text-slate-900 dark:text-white text-base leading-none">ASG SmartCalc</h1>
-                            <span class="text-[10px] font-extrabold text-purple-600 dark:text-purple-400 tracking-wide uppercase mt-1 block">Pro Suite</span>
-                        </div>
-                    </div>
-                    <!-- Toggle Collapse Button -->
-                    <button type="button" onclick="window.toggleSidebar()" id="sidebarToggleBtn" title="Toggle Sidebar" class="p-2 text-slate-400 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-slate-200/60 dark:hover:bg-slate-800 rounded-xl transition-all">
-                        <i data-lucide="panel-left-close" id="sidebarToggleIcon" class="w-5 h-5"></i>
-                    </button>
+    <nav class="menu" id="menu" popover aria-label="Calculators"><div data-nav></div></nav>
+
+    <aside class="side" id="side">
+        <div class="side-top">
+            <button type="button" class="brand" data-tab="dashboard" aria-label="ASG SmartCalc Pro, home">ASG SmartCalc Pro</button>
+            <button type="button" class="icon-btn" id="sideBtn" aria-label="Show or hide calculator names" title="Show or hide names" aria-controls="side"><svg class="icon" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
+        </div>
+        <nav class="side-nav" aria-label="Calculators" data-nav></nav>
+        <div class="theme" role="group" aria-label="Theme">
+            <button type="button" data-theme-option="system" aria-label="Match device" title="Match device"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></button>
+            <button type="button" data-theme-option="light" aria-label="Light" title="Light"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+            <button type="button" data-theme-option="dark" aria-label="Dark" title="Dark"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+        </div>
+    </aside>
+
+    <main id="calculatorPanels">
+        <section class="calc-panel" id="panel-dashboard" aria-labelledby="sumLabel">
+            <h1 class="visually-hidden">ASG SmartCalc Pro</h1>
+            <div class="field-top sum"><div class="container">
+                <label id="sumLabel" for="displayInput">Type a sum or find a calculator</label>
+                <div class="sum-line">
+                    <input id="displayInput" type="text" name="sum" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="1,250 + 18%" aria-describedby="displayHint">
+                    <output id="displayAnswer" for="displayInput"></output>
                 </div>
+                <p id="displayHint">Or pick one below. Each line shows its latest answer.</p>
+            </div></div>
+            <div class="container board" id="board"></div>
+        </section>
+    </main>
 
-                <!-- Navigation List (Scrollable) -->
-                <nav id="desktopSidebarNav" class="px-3 py-3 space-y-1.5 overflow-y-auto flex-1 custom-scrollbar">
-                </nav>
+    <footer class="foot"><div class="container"><p>&copy; <span id="footerYear"></span> ASG SmartCalc Pro v1.3.0</p><p>Built by /\\/ Designz</p></div></footer>
 
-                <!-- Sidebar Footer Theme & Details -->
-                <div class="p-3 space-y-3 border-t border-slate-200/80 dark:border-slate-800 shrink-0">
-                    <div class="sidebar-text-content">
-                        <label class="block text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1.5">APPEARANCE</label>
-                        <div class="grid grid-cols-3 gap-1 bg-slate-200/60 dark:bg-slate-800/80 p-1 rounded-2xl">
-                            <button type="button" id="theme-btn-system-desktop" onclick="window.setTheme('system')" class="px-2 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 transition-all flex items-center justify-center gap-1" title="System">
-                                💻 <span class="text-[10px] sidebar-text-content">System</span>
-                            </button>
-                            <button type="button" id="theme-btn-light-desktop" onclick="window.setTheme('light')" class="px-2 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 transition-all flex items-center justify-center gap-1" title="Light">
-                                ☀️ <span class="text-[10px] sidebar-text-content">Light</span>
-                            </button>
-                            <button type="button" id="theme-btn-dark-desktop" onclick="window.setTheme('dark')" class="px-2 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 transition-all flex items-center justify-center gap-1" title="Dark">
-                                🌙 <span class="text-[10px] sidebar-text-content">Dark</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center justify-between text-xs text-slate-400 dark:text-slate-500 pt-1 font-medium sidebar-text-content">
-                        <span class="font-mono bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 px-2 py-0.5 rounded-full font-bold text-[10px]">v1.3.0</span>
-                        <span class="flex items-center gap-1 text-emerald-500 font-semibold text-[11px]">
-                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Ready
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </aside>
-
-        <!-- MAIN DISPLAY CONTAINER -->
-        <main class="flex-1 h-full overflow-hidden p-4 md:p-6 bg-slate-50/30 dark:bg-slate-900/30 flex flex-col justify-between">
-            <div class="max-w-5xl w-full h-full mx-auto flex flex-col overflow-hidden space-y-4">
-                
-                <!-- Current Active Header Title -->
-                <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-3 shrink-0">
-                    <div class="flex items-center gap-3">
-                        <button type="button" onclick="window.toggleSidebar()" class="md:hidden p-2 text-slate-400 hover:text-purple-600 rounded-xl">
-                            <i data-lucide="menu" class="w-5 h-5"></i>
-                        </button>
-                        <div>
-                            <h2 id="currentTabTitle" class="text-xl md:text-2xl font-black tracking-tight text-slate-900 dark:text-white">Utility Deck</h2>
-                            <p id="currentTabDesc" class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">Select any calculator or converter below to begin.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ALL PANELS WRAPPER -->
-                <div id="calculatorPanels" class="flex-1 overflow-y-auto pr-1">
-                    
-                    <!-- 0. DASHBOARD / UTILITY DECK PANEL -->
-                    <div id="panel-dashboard" class="calc-panel space-y-6">
-                        <div class="text-center py-2">
-                            <h3 class="text-xl md:text-2xl font-black text-slate-900 dark:text-white">Utility Deck</h3>
-                            <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1">Select any calculator below to begin.</p>
-                        </div>
-
-                        <div class="space-y-6 max-w-5xl mx-auto">
-                            <!-- Category 1: Everyday Essentials -->
-                            <div>
-                                <h4 class="text-xs font-extrabold uppercase tracking-widest text-purple-600 dark:text-purple-400 mb-3 px-1">⚡ Everyday Essentials</h4>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                                    <button type="button" onclick="window.switchTab('unit')" class="p-5 bg-white dark:bg-slate-800/80 hover:bg-purple-50/50 dark:hover:bg-purple-950/30 border border-slate-200/80 dark:border-slate-700/80 rounded-3xl text-left transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-1 group">
-                                        <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400 rounded-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                                            <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
-                                        </div>
-                                        <h5 class="font-bold text-slate-900 dark:text-white text-sm">Unit Converter</h5>
-                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Length, weight, volume, speed & temperature.</p>
-                                    </button>
-
-                                    <button type="button" onclick="window.switchTab('currency')" class="p-5 bg-white dark:bg-slate-800/80 hover:bg-purple-50/50 dark:hover:bg-purple-950/30 border border-slate-200/80 dark:border-slate-700/80 rounded-3xl text-left transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-1 group">
-                                        <div class="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 rounded-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                                            <i data-lucide="banknote" class="w-5 h-5"></i>
-                                        </div>
-                                        <h5 class="font-bold text-slate-900 dark:text-white text-sm">Currency Exchange</h5>
-                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Foreign currency conversion with live exchange rates.</p>
-                                    </button>
-
-                                    <button type="button" onclick="window.switchTab('discount')" class="p-5 bg-white dark:bg-slate-800/80 hover:bg-purple-50/50 dark:hover:bg-purple-950/30 border border-slate-200/80 dark:border-slate-700/80 rounded-3xl text-left transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-1 group">
-                                        <div class="w-10 h-10 bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-400 rounded-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                                            <i data-lucide="tag" class="w-5 h-5"></i>
-                                        </div>
-                                        <h5 class="font-bold text-slate-900 dark:text-white text-sm">Discount & Sale</h5>
-                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Calculate sale discounts, final tax price, and savings.</p>
-                                    </button>
-
-                                    <button type="button" onclick="window.switchTab('tip')" class="p-5 bg-white dark:bg-slate-800/80 hover:bg-purple-50/50 dark:hover:bg-purple-950/30 border border-slate-200/80 dark:border-slate-700/80 rounded-3xl text-left transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-1 group">
-                                        <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                                            <i data-lucide="users" class="w-5 h-5"></i>
-                                        </div>
-                                        <h5 class="font-bold text-slate-900 dark:text-white text-sm">Tip & Split Bill</h5>
-                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Calculate tips and divide restaurant bills effortlessly.</p>
-                                    </button>
-
-                                    <button type="button" onclick="window.switchTab('dateage')" class="p-5 bg-white dark:bg-slate-800/80 hover:bg-purple-50/50 dark:hover:bg-purple-950/30 border border-slate-200/80 dark:border-slate-700/80 rounded-3xl text-left transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-1 group">
-                                        <div class="w-10 h-10 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 rounded-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                                            <i data-lucide="calendar" class="w-5 h-5"></i>
-                                        </div>
-                                        <h5 class="font-bold text-slate-900 dark:text-white text-sm">Date & Age Calc</h5>
-                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Calculate exact age, days count, and date gaps.</p>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Category 2: Finance & Tax -->
-                            <div>
-                                <h4 class="text-xs font-extrabold uppercase tracking-widest text-purple-600 dark:text-purple-400 mb-3 px-1">💰 Finance & Tax</h4>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                                    <button type="button" onclick="window.switchTab('emi')" class="p-5 bg-white dark:bg-slate-800/80 hover:bg-purple-50/50 dark:hover:bg-purple-950/30 border border-slate-200/80 dark:border-slate-700/80 rounded-3xl text-left transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-1 group">
-                                        <div class="w-10 h-10 bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 rounded-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                                            <i data-lucide="landmark" class="w-5 h-5"></i>
-                                        </div>
-                                        <h5 class="font-bold text-slate-900 dark:text-white text-sm">Loan EMI Calc</h5>
-                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Home, car & personal loan monthly repayments.</p>
-                                    </button>
-
-                                    <button type="button" onclick="window.switchTab('investment')" class="p-5 bg-white dark:bg-slate-800/80 hover:bg-purple-50/50 dark:hover:bg-purple-950/30 border border-slate-200/80 dark:border-slate-700/80 rounded-3xl text-left transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-1 group">
-                                        <div class="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 rounded-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                                            <i data-lucide="trending-up" class="w-5 h-5"></i>
-                                        </div>
-                                        <h5 class="font-bold text-slate-900 dark:text-white text-sm">Investment & SIP</h5>
-                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">SIP growth projections & compound interest.</p>
-                                    </button>
-
-                                    <button type="button" onclick="window.switchTab('tax')" class="p-5 bg-white dark:bg-slate-800/80 hover:bg-purple-50/50 dark:hover:bg-purple-950/30 border border-slate-200/80 dark:border-slate-700/80 rounded-3xl text-left transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-1 group">
-                                        <div class="w-10 h-10 bg-cyan-100 dark:bg-cyan-900/50 text-cyan-600 dark:text-cyan-400 rounded-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                                            <i data-lucide="receipt" class="w-5 h-5"></i>
-                                        </div>
-                                        <h5 class="font-bold text-slate-900 dark:text-white text-sm">Tax Calculator</h5>
-                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">GST, VAT, HST, and sales tax breakdown.</p>
-                                    </button>
-
-                                    <button type="button" onclick="window.switchTab('salary')" class="p-5 bg-white dark:bg-slate-800/80 hover:bg-purple-50/50 dark:hover:bg-purple-950/30 border border-slate-200/80 dark:border-slate-700/80 rounded-3xl text-left transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-1 group">
-                                        <div class="w-10 h-10 bg-teal-100 dark:bg-teal-900/50 text-teal-600 dark:text-teal-400 rounded-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                                            <i data-lucide="wallet" class="w-5 h-5"></i>
-                                        </div>
-                                        <h5 class="font-bold text-slate-900 dark:text-white text-sm">Salary Take-Home</h5>
-                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Estimate monthly net income after tax deductions.</p>
-                                    </button>
-
-                                    <button type="button" onclick="window.switchTab('inflation')" class="p-5 bg-white dark:bg-slate-800/80 hover:bg-purple-50/50 dark:hover:bg-purple-950/30 border border-slate-200/80 dark:border-slate-700/80 rounded-3xl text-left transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-1 group">
-                                        <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400 rounded-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                                            <i data-lucide="line-chart" class="w-5 h-5"></i>
-                                        </div>
-                                        <h5 class="font-bold text-slate-900 dark:text-white text-sm">Inflation & Power</h5>
-                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Future value of money & purchasing power over time.</p>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Category 3: Health & Lifestyle -->
-                            <div>
-                                <h4 class="text-xs font-extrabold uppercase tracking-widest text-purple-600 dark:text-purple-400 mb-3 px-1">🏃 Health & Lifestyle</h4>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                                    <button type="button" onclick="window.switchTab('health')" class="p-5 bg-white dark:bg-slate-800/80 hover:bg-purple-50/50 dark:hover:bg-purple-950/30 border border-slate-200/80 dark:border-slate-700/80 rounded-3xl text-left transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-1 group">
-                                        <div class="w-10 h-10 bg-pink-100 dark:bg-pink-900/50 text-pink-600 dark:text-pink-400 rounded-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                                            <i data-lucide="activity" class="w-5 h-5"></i>
-                                        </div>
-                                        <h5 class="font-bold text-slate-900 dark:text-white text-sm">Health Fitness</h5>
-                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">BMI, BMR, TDEE & daily calorie target.</p>
-                                    </button>
-
-                                    <button type="button" onclick="window.switchTab('fuel')" class="p-5 bg-white dark:bg-slate-800/80 hover:bg-purple-50/50 dark:hover:bg-purple-950/30 border border-slate-200/80 dark:border-slate-700/80 rounded-3xl text-left transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-1 group">
-                                        <div class="w-10 h-10 bg-orange-100 dark:bg-orange-900/50 text-orange-600 dark:text-orange-400 rounded-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                                            <i data-lucide="car" class="w-5 h-5"></i>
-                                        </div>
-                                        <h5 class="font-bold text-slate-900 dark:text-white text-sm">Fuel & Trip Splitter</h5>
-                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Road trip fuel consumption cost & passenger split.</p>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 1. UNIT CONVERTER PANEL -->
-                    <div id="panel-unit" class="calc-panel hidden">
-                        <div class="grid md:grid-cols-12 gap-6 items-start">
-                            <div class="md:col-span-7 bg-white dark:bg-slate-800/80 p-5 md:p-6 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm space-y-4">
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Category</label>
-                                    <select id="unitCategory" class="w-full bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-2.5 text-slate-900 dark:text-slate-100 font-semibold outline-none focus:ring-2 focus:ring-purple-500 transition text-xs">
-                                        <option value="length">Length</option>
-                                        <option value="weight">Weight / Mass</option>
-                                        <option value="area">Area</option>
-                                        <option value="volume">Volume / Capacity</option>
-                                        <option value="temperature">Temperature</option>
-                                        <option value="speed">Speed</option>
-                                        <option value="storage">Digital Storage</option>
-                                        <option value="time">Time</option>
-                                        <option value="pressure">Pressure</option>
-                                        <option value="power">Power</option>
-                                    </select>
-                                </div>
-
-                                <div class="grid grid-cols-1 sm:grid-cols-11 gap-3 items-center">
-                                    <div class="sm:col-span-5 space-y-1.5">
-                                        <input type="number" id="unitFromVal" value="1" class="w-full bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-2.5 text-lg text-slate-900 dark:text-slate-100 font-bold font-mono outline-none focus:ring-2 focus:ring-purple-500 transition">
-                                        <select id="unitFromSelect" class="w-full bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-700 dark:text-slate-200 font-semibold outline-none focus:ring-2 focus:ring-purple-500 transition">
-                                        </select>
-                                    </div>
-
-                                    <div class="sm:col-span-1 flex justify-center py-1 sm:py-0">
-                                        <button type="button" id="unitSwapBtn" class="w-9 h-9 flex items-center justify-center bg-purple-100 dark:bg-purple-900/50 hover:bg-purple-600 text-purple-700 dark:text-purple-300 hover:text-white rounded-2xl transition-all duration-300 active:scale-90 shadow-sm group">
-                                            <i data-lucide="arrow-left-right" class="w-4 h-4 transition-transform duration-300 group-hover:rotate-180"></i>
-                                        </button>
-                                    </div>
-
-                                    <div class="sm:col-span-5 space-y-1.5">
-                                        <input type="number" id="unitToVal" value="1" class="w-full bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-2.5 text-lg text-slate-900 dark:text-slate-100 font-bold font-mono outline-none focus:ring-2 focus:ring-purple-500 transition">
-                                        <select id="unitToSelect" class="w-full bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-700 dark:text-slate-200 font-semibold outline-none focus:ring-2 focus:ring-purple-500 transition">
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div class="bg-purple-50/60 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900/40 rounded-2xl p-2.5 text-center">
-                                    <span class="text-[10px] font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider block mb-0.5">Active Formula</span>
-                                    <div id="unitFormula" class="text-xs font-semibold text-slate-700 dark:text-slate-300 font-mono">1 Meter = 3.28084 Feet</div>
-                                </div>
-                            </div>
-
-                            <div id="print-section-unit" class="md:col-span-5 bg-white dark:bg-slate-900 p-5 md:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl flex flex-col justify-between font-mono relative overflow-hidden">
-                                <div>
-                                    <div class="text-center pb-3 mb-3 border-b border-dashed border-slate-200 dark:border-slate-800">
-                                        <h3 class="text-xs font-bold tracking-widest text-slate-900 dark:text-white uppercase">ASG SMARTCALC PRO</h3>
-                                        <p class="text-[10px] tracking-wider text-slate-400 mt-0.5 uppercase">Unit Conversion Receipt</p>
-                                        <p class="text-[9px] text-slate-400 mt-0.5" id="receipt-date-unit"></p>
-                                    </div>
-
-                                    <div class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Conversion Breakdown</div>
-                                    <div id="unitResults" class="text-xs font-semibold space-y-2 text-slate-800 dark:text-slate-200 mb-4"></div>
-                                </div>
-
-                                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 font-sans">
-                                    <button type="button" onclick="window.print()" class="flex-1 py-2 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5">
-                                        Print Receipt
-                                    </button>
-                                    <button type="button" onclick="shareCalculation('unit')" class="flex-1 py-2 px-3 bg-purple-50 dark:bg-purple-950/40 hover:bg-purple-100 text-purple-600 dark:text-purple-300 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5">
-                                        Share Receipt
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 2. CURRENCY EXCHANGE PANEL -->
-                    <div id="panel-currency" class="calc-panel hidden">
-                        <div class="grid md:grid-cols-12 gap-6 items-start">
-                            <div class="md:col-span-7 bg-white dark:bg-slate-800/80 p-5 md:p-6 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm space-y-4">
-                                <div>
-                                    <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-1">Amount</label>
-                                    <input type="number" id="currAmt" value="1" class="w-full bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-2.5 text-slate-900 dark:text-slate-100 font-bold outline-none focus:ring-2 focus:ring-purple-500 text-sm">
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <div class="flex-1">
-                                        <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-1 block">From Currency</label>
-                                        <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-2">
-                                            <img id="currFromFlag" class="w-6 h-4 rounded shadow-xs" src="https://flagcdn.com/w40/us.png" alt="flag">
-                                            <select id="currFrom" class="w-full bg-transparent text-xs font-bold outline-none text-slate-800 dark:text-slate-200"></select>
-                                        </div>
-                                    </div>
-                                    <button type="button" id="currSwapBtn" class="mt-4 p-2.5 bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-300 rounded-2xl hover:bg-purple-600 hover:text-white transition-all">
-                                        <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
-                                    </button>
-                                    <div class="flex-1">
-                                        <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-1 block">To Currency</label>
-                                        <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-2">
-                                            <img id="currToFlag" class="w-6 h-4 rounded shadow-xs" src="https://flagcdn.com/w40/in.png" alt="flag">
-                                            <select id="currTo" class="w-full bg-transparent text-xs font-bold outline-none text-slate-800 dark:text-slate-200"></select>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- POS Summary Receipt Card -->
-                            <div id="print-section-currency" class="md:col-span-5 bg-white dark:bg-slate-900 p-5 md:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl flex flex-col justify-between font-mono relative overflow-hidden">
-                                <div>
-                                    <div class="text-center pb-3 mb-3 border-b border-dashed border-slate-200 dark:border-slate-800">
-                                        <h3 class="text-xs font-bold tracking-widest text-slate-900 dark:text-white uppercase">ASG SMARTCALC PRO</h3>
-                                        <p class="text-[10px] tracking-wider text-slate-400 mt-0.5 uppercase">Currency Exchange Summary</p>
-                                        <p class="text-[9px] text-slate-400 mt-0.5" id="receipt-date-currency"></p>
-                                    </div>
-
-                                    <div class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Exchange Parameters</div>
-
-                                    <div class="space-y-1.5 mb-3 text-xs bg-slate-50 dark:bg-slate-800/40 p-2.5 rounded-2xl border border-slate-100 dark:border-slate-800">
-                                        <div class="flex justify-between">
-                                            <span class="text-slate-400">Source Amount:</span>
-                                            <span id="receiptCurrInput" class="font-bold text-slate-700 dark:text-slate-300">1 USD</span>
-                                        </div>
-                                        <div class="flex justify-between">
-                                            <span class="text-slate-400">Target Currency:</span>
-                                            <span id="receiptCurrTarget" class="font-bold text-slate-700 dark:text-slate-300">INR</span>
-                                        </div>
-                                        <div class="flex justify-between">
-                                            <span class="text-slate-400">Exchange Rate:</span>
-                                            <span id="receiptCurrRate" class="font-bold text-slate-700 dark:text-slate-300">1 USD = 83.50 INR</span>
-                                        </div>
-                                    </div>
-
-                                    <div class="space-y-2 border-t border-dashed border-slate-200 dark:border-slate-800 pt-2.5 text-xs">
-                                        <div class="flex justify-between font-bold">
-                                            <span class="text-slate-400">Converted Value</span>
-                                            <span id="currOutput" class="text-purple-600 dark:text-purple-400 text-sm font-black">INR 0.00</span>
-                                        </div>
-                                        <div id="currStatus" class="text-[10px] text-slate-400 text-right font-sans">Ready</div>
-                                    </div>
-                                </div>
-
-                                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 font-sans mt-4">
-                                    <button type="button" onclick="window.print()" class="flex-1 py-2 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-1">
-                                        Print Summary
-                                    </button>
-                                    <button type="button" onclick="shareCalculation('currency')" class="flex-1 py-2 px-3 bg-purple-50 dark:bg-purple-950/40 hover:bg-purple-100 text-purple-600 dark:text-purple-300 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-1">
-                                        Share Summary
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 3. DISCOUNT & SALE PANEL -->
-                    <div id="panel-discount" class="calc-panel hidden"></div>
-
-                    <!-- 4. TIP PANEL -->
-                    <div id="panel-tip" class="calc-panel hidden">
-                        <div id="tip-calculator-container"></div>
-                    </div>
-
-                    <!-- 5. DATE & AGE PANEL -->
-                    <div id="panel-dateage" class="calc-panel hidden"></div>
-
-                    <!-- 6. LOAN EMI PANEL -->
-                    <div id="panel-emi" class="calc-panel hidden">
-                        <div class="grid lg:grid-cols-12 gap-6 items-start">
-                            <div class="lg:col-span-7 bg-white dark:bg-slate-800/80 p-5 md:p-6 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm space-y-4">
-                                <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 dark:bg-slate-900/60 rounded-2xl">
-                                    <button type="button" id="cat-home" onclick="window.setLoanCategory('home')" class="py-2 text-xs font-bold rounded-xl transition-all bg-white dark:bg-slate-800 text-purple-600 shadow-sm">Home</button>
-                                    <button type="button" id="cat-car" onclick="window.setLoanCategory('car')" class="py-2 text-xs font-bold rounded-xl transition-all text-slate-600 dark:text-slate-400">Car</button>
-                                    <button type="button" id="cat-other" onclick="window.setLoanCategory('other')" class="py-2 text-xs font-bold rounded-xl transition-all text-slate-600 dark:text-slate-400">Personal</button>
-                                </div>
-
-                                <div class="space-y-3">
-                                    <div>
-                                        <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Loan Amount</label>
-                                        <input type="number" id="emiAmount" value="100000" class="w-full bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-2.5 text-sm font-bold text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-purple-500 mt-1">
-                                    </div>
-                                    <div class="grid grid-cols-2 gap-3">
-                                        <div>
-                                            <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Interest Rate (%)</label>
-                                            <input type="number" step="0.1" id="emiRate" value="8.5" class="w-full bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-2.5 text-sm font-bold text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-purple-500 mt-1">
-                                        </div>
-                                        <div>
-                                            <label id="tenure-label-text" class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Tenure (Years)</label>
-                                            <input type="number" id="emiTenure" value="5" class="w-full bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-2.5 text-sm font-bold text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-purple-500 mt-1">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- POS Summary Receipt Card -->
-                            <div id="print-section-emi" class="lg:col-span-5 bg-white dark:bg-slate-900 p-5 md:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl flex flex-col justify-between font-mono relative overflow-hidden">
-                                <div>
-                                    <div class="text-center pb-3 mb-3 border-b border-dashed border-slate-200 dark:border-slate-800">
-                                        <h3 class="text-xs font-bold tracking-widest text-slate-900 dark:text-white uppercase">ASG SMARTCALC PRO</h3>
-                                        <p class="text-[10px] tracking-wider text-slate-400 mt-0.5 uppercase">Loan Repayment Summary</p>
-                                        <p class="text-[9px] text-slate-400 mt-0.5" id="receipt-date-emi"></p>
-                                    </div>
-
-                                    <div class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Loan Parameters</div>
-
-                                    <div class="space-y-1.5 mb-3 text-xs bg-slate-50 dark:bg-slate-800/40 p-2.5 rounded-2xl border border-slate-100 dark:border-slate-800">
-                                        <div class="flex justify-between">
-                                            <span class="text-slate-400">Category:</span>
-                                            <span id="receiptEmiCat" class="font-bold text-slate-700 dark:text-slate-300">Home Loan</span>
-                                        </div>
-                                        <div class="flex justify-between">
-                                            <span class="text-slate-400">Interest Rate:</span>
-                                            <span id="receiptEmiRate" class="font-bold text-slate-700 dark:text-slate-300">8.5% p.a.</span>
-                                        </div>
-                                        <div class="flex justify-between">
-                                            <span class="text-slate-400">Loan Tenure:</span>
-                                            <span id="receiptEmiTenure" class="font-bold text-slate-700 dark:text-slate-300">5 Years</span>
-                                        </div>
-                                    </div>
-
-                                    <div class="space-y-2 border-t border-dashed border-slate-200 dark:border-slate-800 pt-2.5 text-xs font-bold">
-                                        <div class="flex justify-between"><span class="text-slate-400">Principal Amount:</span><span id="emiPrincipalText" class="text-slate-800 dark:text-slate-200">$100,000</span></div>
-                                        <div class="flex justify-between"><span class="text-slate-400">Total Interest:</span><span id="emiInterestText" class="text-amber-600">$23,099</span></div>
-                                        <div class="flex justify-between border-t border-dashed border-slate-200 dark:border-slate-800 pt-2"><span class="text-slate-400">Total Payable:</span><span id="emiTotalText" class="text-slate-800 dark:text-slate-100">$123,099</span></div>
-                                        <div class="flex justify-between border-t border-dashed border-slate-200 dark:border-slate-800 pt-2 text-xs"><span id="emiLabelText" class="text-slate-500">MONTHLY EMI</span><span id="emiOutput" class="text-purple-600 dark:text-purple-400 text-sm font-black">$2,052</span></div>
-                                    </div>
-                                </div>
-
-                                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 font-sans mt-4">
-                                    <button type="button" onclick="window.print()" class="flex-1 py-2 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-1">
-                                        Print Summary
-                                    </button>
-                                    <button type="button" onclick="shareCalculation('emi')" class="flex-1 py-2 px-3 bg-purple-50 dark:bg-purple-950/40 hover:bg-purple-100 text-purple-600 dark:text-purple-300 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-1">
-                                        Share Summary
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 7. INVESTMENT & SIP PANEL -->
-                    <div id="panel-investment" class="calc-panel hidden">
-                        <div id="investment-calculator-container"></div>
-                    </div>
-
-                    <!-- 8. TAX PANEL -->
-                    <div id="panel-tax" class="calc-panel hidden">
-                        <div id="tax-calculator-container"></div>
-                    </div>
-
-                    <!-- 9. SALARY PANEL -->
-                    <div id="panel-salary" class="calc-panel hidden"></div>
-
-                    <!-- 10. INFLATION PANEL -->
-                    <div id="panel-inflation" class="calc-panel hidden"></div>
-
-                    <!-- 11. HEALTH PANEL -->
-                    <div id="panel-health" class="calc-panel hidden"></div>
-
-                    <!-- 12. FUEL PANEL -->
-                    <div id="panel-fuel" class="calc-panel hidden"></div>
-
-                </div>
-
-                <!-- FOOTER -->
-                <footer class="pt-2 text-center text-[11px] text-slate-400 dark:text-slate-500 font-medium shrink-0">
-                    ASG SmartCalc Pro &copy;<span id="footerYear"></span>. Built by /\\/ Designz. All-in-one Web Application
-                </footer>
-            </div>
-        </main>
-    </div>
-
-    <!-- MAIN APP SCRIPT -->
-    <script src="./assets/js/app.js"></script>
+    <script src="./assets/js/calculators.js?v=20261225"></script>
+    <script src="./assets/js/ui.js?v=20261225"></script>
 </body>
 </html>

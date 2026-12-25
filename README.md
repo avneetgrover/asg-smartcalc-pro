@@ -3,32 +3,31 @@
 
 ![Project Version](https://img.shields.io/badge/version-1.2.2%20Pro-purple?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 
-**ASG SmartCalc Pro** is a modern, all-in-one web calculator suite built for lightning-fast unit conversions, real-time currency exchange, and comprehensive loan amortization planning. Designed with a sleek, responsive glassmorphism UI, it features seamless Light/Dark mode switching and secure POS-style receipt sharing and printing.
+**ASG SmartCalc Pro** is a set of 16 everyday, finance and health calculators that runs in any browser, on phones, tablets and desktops.
+
+**Live:** https://avneetgrover.github.io/asg-smartcalc-pro/
 
 ---
 
 ## 🚀 Key Features
 
-* **⚡ Module Selector Dashboard:** Quick-access overview cards to easily jump into any calculator.
-* **📏 Unit Converter:** Convert across multiple categories including Length, Weight/Mass, Area, Volume, Temperature, Speed, Digital Storage, Time, Pressure, and Power with real-time formula breakdowns.
-* **💱 Currency Exchange:** Real-time foreign exchange calculations complete with live flags, instant conversion updates, and a quick-swap layout.
-* **🏠 Loan EMI Calculator:** Calculate accurate repayment schedules for Home Loans, Car Loans, and Personal Loans across multiple payment frequencies (Monthly, Bi-Weekly, Weekly) and currencies ($USD, €EUR, £GBP, ₹INR, CAD, AUD).
-* **📄 POS Receipt Generation & Sharing:** Generate transaction summaries that can be printed natively or shared instantly as an image blob using the Web Share API (with automated fallback download).
-* **📊 Amortization Schedules:** View, print, and export detailed period-by-period breakdown tables to PDF via `html2canvas` and `jsPDF`.
-* **💻 Dynamic Theme Engine:** System, Light, and Dark mode preferences saved locally.
+* **Everyday essentials:** unit converter, currency exchange with live rates, discount and sale, tip and split bill, date and age, fuel and trip splitter.
+* **Finance and tax:** loan EMI, investment and SIP, tax, salary take-home, inflation.
+* **Health and lifestyle:** BMI and calories, macro nutrition, ideal body weight, daily water intake, body fat percentage.
+* **Your currency:** choose from 23 currencies. The choice applies to every money calculator and is remembered. It changes the symbol and grouping (₹50,00,000 for rupees) and does not convert amounts.
+* **Share as an image:** Share creates a picture of the answer and its full breakdown.
+* **Print:** a clean receipt of the answer and breakdown.
+* **Light, dark and automatic themes**, and a sidebar that shrinks to icons.
 
 ---
 
 ## 🛠️ Built With
 
-* **HTML5 & CSS3** (Semantic markup & layout styling)
-* **[Tailwind CSS](https://tailwindcss.com/)** (Utility-first styling framework with custom dark-mode support)
-* **[Lucide Icons](https://lucide.dev/)** (Modern icon library)
-* **[Chart.js](https://www.chartjs.org/)** (Data visualization support)
-* **[html2canvas](https://html2canvas.hertzen.com/)** & **[jsPDF](https://github.com/parallax/jsPDF)** (Exporting tables and receipt visual canvases to PDF/PNG)
-* **Vanilla JavaScript (ES Modules)** (Modular architecture separating state and UI logic)
+* HTML, CSS and plain JavaScript, with no build step and no framework
+* [Lucide](https://lucide.dev/) icons (ISC), inlined in `index.html`
+* Outfit and Onest fonts, plus the rupee sign from Poppins (SIL Open Font License), stored in `assets/fonts/`
+* Design rules and theme from [Hallmark](https://github.com/Nutlope/hallmark) (MIT)
 
 ---
 
@@ -36,12 +35,17 @@
 
 ```text
 asg-smartcalc-pro/
-├── index.html               # Main application entry point
-├── README.md                # Project documentation
+├── index.html               # Page shell and icons
+├── README.md
 └── assets/
+    ├── css/
+    │   ├── tokens.css       # Colours, sizes and spacing (light, dark, print)
+    │   ├── base.css         # Shared base styles
+    │   └── app.css          # Layout and components
+    ├── fonts/
     └── js/
-        ├── app.js           # Core layout control, routing, and theme switcher
-        └── modules/
-            ├── unit/        # Unit conversion logic & configurations
-            ├── currency/    # Currency exchange handlers
-            └── emi/         # Loan EMI calculations & amortization tables
+        ├── calculators.js   # Calculations and currency formatting
+        ├── ui.js            # Screens, menu, theme, print and share
+        ├── app.js           # Previous version, no longer loaded
+        └── modules/         # Previous version, no longer loaded
+```

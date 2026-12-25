@@ -1,0 +1,46 @@
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(95% 0.02 300); --color-paper-2: oklch(92% 0.03 300); --color-paper-3: oklch(89% 0.035 300);
+  --color-ink: oklch(18% 0.02 300); --color-ink-2: oklch(28% 0.03 300); --color-muted: oklch(46% 0.05 300);
+  --color-rule: oklch(84% 0.04 300); --color-rule-2: oklch(70% 0.08 295);
+  --color-accent: oklch(50% 0.25 290); --color-accent-deep: oklch(43% 0.22 290); --color-accent-soft: oklch(86% 0.08 295);
+  --color-accent-ink: oklch(97% 0.01 300); --color-focus: oklch(50% 0.25 290);
+  --font-display: "Rupee", "Outfit", ui-sans-serif, system-ui, sans-serif; --font-body: "Rupee", "Onest", ui-sans-serif, sans-serif;
+  --font-outlier: "JetBrains Mono", ui-monospace, monospace;
+  --radius-card: 16px; --radius-pill: 999px; --rule-hair: 1px;
+  --shadow-card: 0 1px 2px oklch(18% 0.02 300 / 0.06);
+  --tracking-display: -0.03em; --display-weight: 500;
+}
+:root {
+  /* The answer field: the theme's "record" colours, the same in both modes */
+  --field: oklch(46% 0.23 290); --field-ink: oklch(97% 0.01 300); --field-ink-2: oklch(90% 0.05 300); --field-rule: oklch(72% 0.14 292); --field-press: oklch(39% 0.2 290);
+  --lane-1: oklch(97% 0.01 300); --lane-2: oklch(72% 0.14 292); --lane-3: oklch(28% 0.12 290);
+  --text-figure: 7.5rem; --text-sum: 4.5rem; --text-line: 1.75rem;
+  --bar-h: 56px; --control-h: 40px; --field-stroke: 1px; --stroke-pill: 1.5px;
+  --container: 1200px; --gutter: 32px;
+}
+[data-mode="dark"] {
+  color-scheme: dark;
+  --color-paper: oklch(14% 0.02 290); --color-paper-2: oklch(17.5% 0.025 290); --color-paper-3: oklch(23% 0.035 290);
+  --color-ink: oklch(92% 0.04 300); --color-ink-2: oklch(80% 0.05 300); --color-muted: oklch(68% 0.06 300);
+  --color-rule: oklch(28% 0.04 290); --color-rule-2: oklch(44% 0.07 292);
+  --color-accent: oklch(72% 0.17 292); --color-accent-deep: oklch(78% 0.14 292); --color-accent-soft: oklch(30% 0.09 293);
+  --color-accent-ink: oklch(14% 0.02 290); --color-focus: oklch(72% 0.17 292);
+  --shadow-card: none;
+}
+@media print {
+  :root, [data-mode="dark"] {
+    color-scheme: light;
+    --color-paper: oklch(99.9% 0.001 300); --color-ink: oklch(18% 0.02 300); --color-muted: oklch(35% 0 0); --color-rule: oklch(70% 0 0);
+    --field: oklch(99.9% 0.001 300); --field-ink: oklch(18% 0.02 300); --field-ink-2: oklch(35% 0 0);
+    --text-figure: 3rem;
+  }
+}
